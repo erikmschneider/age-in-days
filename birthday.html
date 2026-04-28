@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Age in Days Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 100px;
+      background-color: #f5f5f5;
+    }
+    input, button {
+      padding: 10px;
+      font-size: 16px;
+      margin: 10px;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 24px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Age in Days Calculator</h1>
+
+  <input type="date" id="birthdate">
+  <br>
+  <button onclick="calculateAge()">Calculate</button>
+
+  <div id="result"></div>
+
+  <script>
+    function calculateAge() {
+      const birthdate = document.getElementById("birthdate").value;
+      
+      if (!birthdate) {
+        document.getElementById("result").innerText = "Please select your birthdate.";
+        return;
+      }
+
+      const birthDateObj = new Date(birthdate);
+      const today = new Date();
+
+      const diffTime = today - birthDateObj;
+      const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+
+      document.getElementById("result").innerText =
+        "You are " + diffDays.toLocaleString() + " days old.";
+    }
+  </script>
+
+</body>
+</html>
